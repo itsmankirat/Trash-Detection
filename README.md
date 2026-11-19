@@ -95,6 +95,32 @@ Browser Access:
 * **Interactive Swagger API Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
 * **Registered Models Endpoint:** [http://localhost:8000/api/v1/models](http://localhost:8000/api/v1/models)
 
+### 4.3 Multi-Model Benchmarking & Training Suite (24GB VRAM)
+
+Train, evaluate, and benchmark alternative model families (YOLO11, RT-DETR, YOLOv10, YOLOv9, Faster R-CNN) tuned for 24GB VRAM:
+
+```bash
+# List all 10 supported architectures with 24GB VRAM specifications
+python scripts/train_models.py --list-models
+
+# Train SOTA Single-Stage detector (YOLO11x)
+python scripts/train_models.py --model yolo11x --epochs 100 --batch 16
+
+# Train End-to-End Real-Time Vision Transformer (RT-DETR-l)
+python scripts/train_models.py --model rtdetr-l --epochs 100 --batch 16
+
+# Train at High-Resolution (1024px) for tiny occluded waste (batteries, caps, sharps)
+python scripts/train_models.py --model yolo11x-highres --imgsz 1024 --batch 8
+
+# Run full automated benchmark suite (Linux / Cloud GPU instances)
+bash scripts/run_all_models.sh --quick-benchmark
+
+# Generate or update consolidated benchmark report across all checkpoints
+python scripts/benchmark_comparator.py
+```
+
+*See [`scripts/README.md`](scripts/README.md) for complete instructions and hardware tuning guidelines.*
+
 ---
 
 ## 📁 5. Cleaned Repository Organization
@@ -102,6 +128,13 @@ Browser Access:
 ```text
 Sortify-ML/
 ├── Dataset/                     # Active YOLOv11 dataset splits
+├── scripts/                     # 24GB VRAM Multi-Model Benchmarking & Training Suite
+│   ├── train_models.py          # Unified trainer (YOLO11, RT-DETR, YOLOv10, YOLOv9, YOLOv8)
+│   ├── train_faster_rcnn.py     # Torchvision Faster R-CNN two-stage baseline
+│   ├── benchmark_comparator.py  # Automated cross-model metrics aggregator & markdown report generator
+│   ├── run_all_models.sh        # Bash runner for Linux / Cloud GPU instances
+│   ├── run_all_models.ps1       # PowerShell runner for Windows workstations
+│   └── run_single_model.sh      # Quick single-model training launcher
 ├── weights/                     # Standardized model weights
 │   ├── best.pt                  # Production Champion (v3 Generalization)
 │   ├── yolo11s_8cls_v3_generalization.pt
