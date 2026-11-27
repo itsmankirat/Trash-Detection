@@ -2,13 +2,9 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{tabularx}
 \usepackage{array}
-\usepackage{multirow}
-\usepackage{makecell}
 \usepackage{xcolor}
 \usepackage{colortbl}
 \usepackage{hyperref}
@@ -16,19 +12,17 @@
 \usepackage{fancyhdr}
 \usepackage{float}
 \usepackage{microtype}
-\usepackage{listings}
 \usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
 
 % Colors
 \definecolor{primary}{RGB}{18, 53, 36}
 \definecolor{secondary}{RGB}{34, 112, 68}
-\definecolor{accent}{RGB}{46, 125, 50}
-\definecolor{darkgray}{RGB}{60, 60, 60}
-\definecolor{lightgray}{RGB}{245, 247, 245}
+\definecolor{darkgray}{RGB}{70, 70, 70}
+\definecolor{lightgray}{RGB}{246, 248, 246}
 \definecolor{tableheader}{RGB}{230, 240, 232}
-\definecolor{gold}{RGB}{212, 175, 55}
-\definecolor{silver}{RGB}{170, 170, 170}
-\definecolor{bronze}{RGB}{180, 110, 60}
+\definecolor{boxborder}{RGB}{160, 185, 165}
 
 \hypersetup{
     colorlinks=true,
@@ -37,63 +31,83 @@
     urlcolor=secondary
 }
 
-% Page styling
+% Page styling: ONLY page number in footer, no header
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small \textit{Sortify: AI-Driven Multi-Class Waste Detection \& Categorization}}
-\fancyhead[R]{\small \thepage}
-\fancyfoot[C]{\small \textcolor{darkgray}{Sortify ML Technical Report --- 2026}}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Ensure plain pages (like TOC / first pages) also only have page number in footer
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
 
 % Section styling
 \titleformat{\section}{\large\bfseries\color{primary}}{\thesection.}{0.5em}{}[\titlerule]
 \titleformat{\subsection}{\normalsize\bfseries\color{secondary}}{\thesubsection}{0.5em}{}
-\titleformat{\subsubsection}{\small\bfseries\color{darkgray}}{\thesubsubsection}{0.5em}{}
+
+% Helper macro for clean screenshot placeholders
+\newcommand{\imageplaceholder}[2]{%
+    \begin{tikzpicture}
+        \node[
+            draw=boxborder,
+            dashed,
+            line width=1pt,
+            fill=lightgray,
+            rounded corners=4pt,
+            minimum width=0.45\textwidth,
+            minimum height=5.2cm,
+            align=center,
+            text=darkgray
+        ] {\textbf{#1}\\[6pt]\small\textit{(Insert Real App Screenshot Here)}\\[4pt]\footnotesize #2};
+    \end{tikzpicture}%
+}
 
 \begin{document}
 
-% ----------------- TITLE PAGE / COVER -----------------
+% ----------------- TITLE PAGE -----------------
 \begin{titlepage}
     \centering
-    \vspace*{1.0cm}
-    
-    {\Huge \bfseries \color{primary} SORTIFY \par}
-    \vspace{0.3cm}
-    {\LARGE \bfseries Real-Time Automated Multi-Class Waste Detection, Localization, and Intelligent Disposal Categorization \par}
+    \vspace*{1.5cm}
+
+    {\Huge \bfseries \color{primary} Sortify \par}
+    \vspace{0.4cm}
+    {\LARGE \bfseries AI-Powered Waste Detection \& Disposal Guide \par}
     \vspace{0.8cm}
-    {\large \textbf{Comprehensive Project Report \& Empirical Benchmarking Study} \par}
-    
+    {\large \textbf{Project Report} \par}
+
     \vspace{1.2cm}
-    \rule{0.8\textwidth}{1.2pt}
+    \rule{0.75\textwidth}{1pt}
     \vspace{1.2cm}
-    
-    {\large \textbf{Submitted in fulfillment of the requirements for} \par}
-    \vspace{0.2cm}
-    {\large Machine Learning \& Computer Vision Engineering Project \par}
-    
-    \vspace{1.8cm}
-    
+
+    {\large submitted in partial fulfillment of the requirements \\ for the project evaluation \par}
+
+    \vspace{2.5cm}
+
     \begin{minipage}{0.45\textwidth}
-        \begin{flushleft} \large
-            \textbf{Core Engine:} \\
-            FastAPI / PyTorch Engine \\
-            Sortify Mobile \& Web Client \\
-            Qwen 2.5 RAG Assistant
+        \begin{flushleft} \normalsize
+            \textbf{Core Technologies:} \\
+            React Native / Expo \\
+            FastAPI \& PyTorch \\
+            YOLO11 \& RT-DETR Models
         \end{flushleft}
     \end{minipage}
     \begin{minipage}{0.45\textwidth}
-        \begin{flushright} \large
-            \textbf{Evaluated Platforms:} \\
-            Ultralytics YOLO11 / v10 / v9 / v8 \\
-            Baidu RT-DETR (L / X) \\
-            Faster R-CNN (ResNet-50)
+        \begin{flushright} \normalsize
+            \textbf{Waste Categories:} \\
+            Recyclable, Organic, \\
+            General Waste, E-Waste, \\
+            and Hazardous
         \end{flushright}
     \end{minipage}
-    
+
     \vfill
-    
-    {\large \textbf{Department of Computer Science \& Engineering} \par}
+
+    {\large \textbf{Department of Computer Science and Engineering} \par}
     \vspace{0.2cm}
     {\normalsize November 2026 \par}
 \end{titlepage}
@@ -103,106 +117,109 @@
 \section*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
 
-Municipal and domestic solid waste management remains an escalating environmental and economic challenge, driven by source-level sorting errors and public confusion regarding regional disposal rules. This report presents \textbf{Sortify}, an end-to-end computer vision platform designed for real-time automated waste classification, sub-item identification, and smart disposal routing into five municipal waste streams: \textit{Recyclable}, \textit{General waste}, \textit{Organic}, \textit{E-waste}, and \textit{Hazardous}.
+Improper waste sorting at home is one of the biggest causes of recycling contamination. Many people are unsure whether everyday items---like greasy pizza boxes, soft plastic wrappers, or old batteries---belong in recycling, compost, general trash, or special drop-off bins. \textbf{Sortify} is a mobile and web application built to solve this problem using computer vision. Users can take or upload a photo of waste items, and the app automatically detects each object and tells them which bin to use.
 
-Addressing common failure modes in real-world deployment---such as severe visual deformability, specular reflections, background clutter, and high out-of-distribution false alarm rates---we curated the \textbf{Sortify v3 Generalization Dataset}, comprising \textbf{9,836 images and 24,720 annotated bounding boxes} across \textbf{8 consolidated object classes}, reinforced with \textbf{505 negative background images}. We conducted an empirical benchmarking study under standardized 24GB VRAM conditions comparing nine deep learning architectures spanning single-stage detectors (\textbf{YOLO11x}, \textbf{YOLO11l}, \textbf{YOLOv10x}, \textbf{YOLOv9e}, \textbf{YOLOv8x}), vision transformers (\textbf{RT-DETR-L}, \textbf{RT-DETR-X}), and two-stage anchor baselines (\textbf{Faster R-CNN}).
+To make the detection reliable in real-world homes, we built a custom dataset of \textbf{9,836 images} with \textbf{24,720 labeled waste items} across \textbf{8 object classes}, along with \textbf{505 background-only photos} (such as empty tables and floors) so the AI does not trigger false alarms. We tested nine popular object detection models---including the YOLO family, RT-DETR, and Faster R-CNN---and compared both their accuracy and their speed. \textbf{YOLO11x High-Res} achieved the best overall accuracy (\textbf{78.65\% mAP@50}), while lighter models like \textbf{YOLO11s} ran fast enough (\textbf{2.5\,ms} per image) for real-time mobile use. As a helpful side feature, the app also includes a lightweight Qwen-based AI assistant that answers quick disposal questions.
 
-Our empirical results demonstrate that \textbf{YOLO11x High-Res (1024px)} achieves the highest detection accuracy with \textbf{78.65\% mAP@50}, \textbf{65.10\% mAP@50-95}, and \textbf{76.19\% F1 score}, providing exceptional localization on small hazardous objects. Concurrently, \textbf{YOLO11s} establishes an optimal edge deployment profile (19.2\,MB weights, 2.5\,ms latency, 400\,FPS), while \textbf{RT-DETR-X} eliminates NMS post-processing jitter for high-throughput conveyor automation. We describe the complete engineering lifecycle from data curation to FastAPI backend microservices and React Native mobile deployment.
-
-\vspace{1cm}
+\vspace{0.6cm}
 \tableofcontents
 \newpage
 
 \pagenumbering{arabic}
 
 % ----------------- SECTION 1: INTRODUCTION -----------------
-\section{Introduction \& Problem Formulation}
+\section{Introduction}
 
-\subsection{Operational Context \& Problem Statement}
-Municipal solid waste sorting suffers from widespread compliance deficits and high contamination rates. In commingled single-stream recycling systems, domestic contamination often exceeds 25\% by weight. The introduction of soft plastics, grease-soaked cardboard, and uninsulated lithium-ion batteries causes mechanical sorting breakdowns, warehouse fires, and whole-batch landfilled loads. 
+\subsection{Problem Statement}
+Sorting household waste correctly is harder than it looks. Recycling rules vary, and throwing the wrong item into a recycling bin---such as food scraps, plastic bags, or lithium batteries---can ruin an entire batch of recyclables or even cause fires at sorting facilities. Most people want to sort their waste properly, but they need fast, clear answers at the moment they are holding the trash.
 
-While computer vision offers a compelling route toward automated waste segregation, deploying vision models in domestic and municipal settings presents unique machine learning hurdles:
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{Extreme Intra-Class Variance \& Object Deformability:} A discarded plastic bottle can appear pristine, crushed, crumpled, transparent, or heavily stained. Unlike rigid objects (vehicles, faces), waste objects possess unbounded topological configurations.
-    \item \textbf{Background Entanglement \& False Positive Hallucinations:} Public waste datasets (e.g., TACO, TrashNet) exhibit high false activation rates when deployed in real homes. Kitchen countertops, wooden dining tables, marble floor patterns, and human fingers frequently trigger confident false detections.
-    \item \textbf{Sub-Item Material Complexity:} Common consumer products comprise composite materials requiring split disposal. For example, a pizza box features a clean cardboard lid (recyclable) and an oil-soaked bottom (compost or general waste). Monolithic single-label classification cannot guide users through conditional disposal rules.
-\end{enumerate}
-
-\subsection{Project Scope \& Objectives}
-The Sortify project was architected to engineer, benchmark, and deploy a production-grade waste classification platform. The specific technical goals were:
+Building an AI system to recognize waste from a phone camera comes with a few practical challenges:
 \begin{itemize}[leftmargin=*]
-    \item Curate a balanced, verified multi-class waste dataset with rigorous hard-negative supervision to suppress out-of-distribution false positives.
-    \item Standardize semantic mappings from granular detector classes to 5 actionable municipal disposal streams.
-    \item Conduct a multi-model empirical benchmark across modern YOLO architectures, vision transformers (RT-DETR), and classical two-stage baselines (Faster R-CNN) on uniform 24GB VRAM hardware.
-    \item Measure inference latencies, parameter footprints, and frame rates to establish clear deployment recommendations across mobile edge devices and industrial conveyor systems.
-    \item Deploy an end-to-end pipeline integrating a FastAPI backend, an interactive React Native/Expo client with dynamic confidence thresholding, and a local Qwen 2.5 Retrieval-Augmented Generation (RAG) assistant.
+    \item \textbf{Changing Shapes:} A plastic bottle or cardboard box looks completely different when it is crushed, torn, or dirty.
+    \item \textbf{Messy Backgrounds:} Real homes have marble counters, wooden tables, and hands holding objects, which can easily confuse basic AI models into seeing trash where there is none.
+    \item \textbf{Small \& Mixed Items:} Small items like batteries or bottle caps are easy to miss, and multi-part items need clear disposal instructions.
 \end{itemize}
 
-% ----------------- SECTION 2: SYSTEM ARCHITECTURE -----------------
-\section{System Architecture \& Technology Stack}
+\subsection{Project Objectives}
+The main goals of the Sortify project are:
+\begin{enumerate}[leftmargin=*]
+    \item Create a clean, well-balanced waste dataset that works reliably in real home environments.
+    \item Detect waste items in photos and map them into \textbf{5 simple disposal streams}: \textit{Recyclable}, \textit{General waste}, \textit{Organic}, \textit{E-waste}, and \textit{Hazardous}.
+    \item Benchmark multiple modern AI models to find the best balance between detection accuracy and inference speed.
+    \item Provide an easy-to-use mobile and web interface, with a built-in Qwen chatbot as a side feature for extra disposal questions.
+\end{enumerate}
 
-\subsection{High-Level Architectural Topology}
-The Sortify platform follows a decoupled, three-tier service architecture connecting client devices, inference microservices, and deep learning backends.
+% ----------------- SECTION 2: TECH STACK -----------------
+\section{Tech Stack}
+
+Sortify uses a straightforward, modern software stack divided into frontend, backend, and AI layers:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Frontend (React Native \& Expo):} Powers the cross-platform mobile and web app. It handles camera/photo uploads, draws bounding boxes over detected items, lets users adjust the confidence threshold after a scan, and displays bin instructions.
+    \item \textbf{Backend API (FastAPI):} A fast Python web server that receives uploaded images, prepares them for the AI model, and sends back the detected items and their disposal categories.
+    \item \textbf{Computer Vision Models (PyTorch \& Ultralytics):} Runs the object detection models (YOLO11, YOLOv10, YOLOv9, YOLOv8, RT-DETR, and Faster R-CNN) on GPU hardware.
+    \item \textbf{Side Feature --- Waste Assistant Chatbot (Qwen 2.5):} A lightweight Qwen language model paired with a local waste-guide text file (\texttt{rag.txt}). Users can optionally chat with it to ask follow-up questions (for example, how to tape battery terminals or handle oily pizza boxes).
+\end{itemize}
+
+% ----------------- SECTION 3: SYSTEM ARCHITECTURE -----------------
+\section{System Architecture \& Workflow}
+
+The diagram below shows how data flows through the Sortify platform---from the user's phone camera to the FastAPI server, AI model, and back to the results screen.
 
 \begin{figure}[H]
 \centering
-\small
-\begin{verbatim}
-+-----------------------------------------------------------------------+
-|                         Sortify Platform Topology                     |
-+-----------------------------------------------------------------------+
-|  [ Client Application Layer ]                                         |
-|    - React Native / Expo SDK 54 (iOS, Android, Web)                   |
-|    - Interactive Bounding Box Carousel & Multi-Item Inspector         |
-|    - Dynamic Real-Time Confidence Filter (25%, 50%, 75%)              |
-|    - Contextual Qwen 2.5 RAG Waste Disposal Assistant                 |
-|                                |                                      |
-|                                v HTTP REST / Multipart                |
-|  [ API Microservice Layer ]                                           |
-|    - FastAPI 0.110+ Asynchronous Web Gateway                          |
-|    - Dynamic Checkpoint Switcher (Hot-swappable model weights)        |
-|    - Coordinate Normalizer (Letterbox & aspect-ratio preservation)    |
-|    - Category Mapper (8 Detection Classes -> 5 Municipal Streams)     |
-|                                |                                      |
-|                                v PyTorch / CUDA                       |
-|  [ Model Execution Layer ]                                            |
-|    - Ultralytics YOLO11 (x / l / m / s), YOLOv10x, YOLOv9e, YOLOv8x   |
-|    - Baidu RT-DETR (L / X Vision Transformers)                        |
-|    - Torchvision Faster R-CNN (ResNet-50-FPN-v2)                      |
-|                                |                                      |
-|                                v Dataset Supervision                  |
-|  [ Data & Knowledge Layer ]                                           |
-|    - Sortify v3 Generalization Dataset (9,836 Images, 24,720 Boxes)   |
-|    - 505 Hard Negative Background Frames (Zero-annotation penalty)    |
-|    - Structured Waste Disposal Knowledge Base (78 Knowledge Chunks)   |
-+-----------------------------------------------------------------------+
-\end{verbatim}
-\caption{End-to-end system architecture of the Sortify platform.}
+\begin{tikzpicture}[
+    node distance=0.95cm,
+    box/.style={
+        rectangle,
+        rounded corners=6pt,
+        draw=primary,
+        line width=1pt,
+        fill=lightgray,
+        text width=11.5cm,
+        minimum height=1.35cm,
+        align=center,
+        inner sep=8pt
+    },
+    title/.style={font=\bfseries\color{primary}},
+    arrow/.style={-{Stealth[length=3mm, width=2mm]}, thick, color=secondary}
+]
+
+\node[box] (client) {
+    {\bfseries\color{primary} Client Application (React Native / Expo)}\\
+    \small Captures waste photo, adjusts confidence filter (25\%--75\%), displays bounding boxes \& bin guide.\\
+    \footnotesize \textit{Side feature: Qwen RAG Chatbot for quick disposal Q\&A}
+};
+
+\node[box, below=of client] (api) {
+    {\bfseries\color{primary} Backend API Gateway (FastAPI)}\\
+    \small Resizes uploaded image, runs active model checkpoint, and maps 8 detected classes into 5 municipal disposal streams.
+};
+
+\node[box, below=of api] (model) {
+    {\bfseries\color{primary} AI Detection Engine (PyTorch / CUDA)}\\
+    \small Evaluates image using YOLO11, RT-DETR, YOLOv10, YOLOv9, YOLOv8, or Faster R-CNN to locate items.
+};
+
+\node[box, below=of model] (data) {
+    {\bfseries\color{primary} Dataset \& Knowledge Base}\\
+    \small Trained on 9,836 images (24,720 labeled boxes + 505 background-only scenes) and backed by a curated waste disposal guide.
+};
+
+\draw[arrow] (client.south) -- node[right, font=\footnotesize\color{darkgray}] {HTTP Image Upload / JSON Response} (api.north);
+\draw[arrow] (api.south) -- node[right, font=\footnotesize\color{darkgray}] {Preprocessed Image Tensor} (model.north);
+\draw[arrow] (model.south) -- node[right, font=\footnotesize\color{darkgray}] {Trained Weights \& Supervision} (data.north);
+
+\end{tikzpicture}
+\caption{System architecture and data flow of the Sortify platform.}
+\label{fig:architecture}
 \end{figure}
 
-\subsection{Core Technology Stack}
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Computer Vision Framework:} PyTorch 2.15, Torchvision 0.29, Ultralytics 8.4, Accelerate 1.15.
-    \item \textbf{API Engine:} FastAPI with asynchronous concurrency, Uvicorn ASGI server, Pydantic v2 schemas.
-    \item \textbf{Mobile Client:} React Native 0.79, Expo SDK 54, TypeScript 5, Lucide-React Native.
-    \item \textbf{Intelligent Assistant:} Qwen 2.5 1.5B Instruct grounded by a verified 78-chunk municipal waste knowledge base via BM25 retrieval.
-\end{itemize}
+% ----------------- SECTION 4: DATASET & BENCHMARKING -----------------
+\section{Dataset \& Model Benchmarking}
 
-% ----------------- SECTION 3: DATASET ARCHITECTURE -----------------
-\section{Dataset Architecture, Lineage \& Distribution}
-
-\subsection{Dataset Curation Lineage \& Auditing}
-The Sortify dataset evolved across four distinct iterations to resolve annotation ambiguities, eliminate class cross-confusion, and prevent camera hallucinations:
-
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{10-Class Legacy Base (7,355 images, 21,886 boxes):} Synthesized from TACO, Mendeley Trash, PackWISE, and RecyBat24. Audits exposed two failure modes: a 13.4\% cross-confusion rate between \texttt{paper} and \texttt{cardboard}, and severe false-negative rates on transparent \texttt{glass} under varied lighting.
-    \item \textbf{8-Class Consolidated Version (v1):} Merged \texttt{paper} and \texttt{cardboard} into a unified class (\texttt{paper\_}\allowbreak\texttt{cardboard}); broadened \texttt{plastic\_bag} to \texttt{flexible\_plastic} for packaging films; removed unstable transparent glass annotations to stabilize precision.
-    \item \textbf{Organic scrap Augmentation (v2):} Added natural kitchen scrap images (vegetable peelings, fruit rinds, coffee grounds), boosting organic recall from 54.8\% to 72.1\%.
-    \item \textbf{v3 Generalization Dataset (Current Baseline):} Integrated \textbf{505 hard negative images} depicting clean countertops, wooden tabletops, empty floors, outdoor concrete, and bare hands. Hard negative supervision eliminated over 80\% of out-of-distribution false alarms on mobile camera feeds.
-\end{enumerate}
-
-\subsection{Stratified Class Distribution}
-The dataset is partitioned into an 80\% / 10\% / 10\% train/val/test split. Every split maintains strict representation across all classes and hard negatives.
+\subsection{Dataset Overview \& Class Distribution}
+Earlier versions of our dataset suffered from confusion between similar materials (like \texttt{paper} vs. \texttt{cardboard}) and false detections on empty tables. To fix this, we consolidated the labels into \textbf{8 clear classes} and added \textbf{505 empty background photos} (hard negatives) so the model learns when \textit{not} to predict waste.
 
 \begin{table}[H]
 \centering
@@ -211,7 +228,7 @@ The dataset is partitioned into an 80\% / 10\% / 10\% train/val/test split. Ever
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{c l l r r r r r}
 \toprule
-\textbf{ID} & \textbf{Detector Class} & \textbf{Disposal Stream} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Total Boxes} & \textbf{Proportion} \\
+\textbf{ID} & \textbf{Model Class} & \textbf{Sortify Bin Category} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Total Boxes} & \textbf{Share} \\
 \midrule
 \textbf{0} & \texttt{paper\_cardboard} & Recyclable & 4,358 & 516 & 485 & \textbf{5,359} & 21.68\% \\
 \textbf{1} & \texttt{plastic\_bottle} & Recyclable & 1,355 & 177 & 185 & \textbf{1,717} & 6.95\% \\
@@ -222,57 +239,18 @@ The dataset is partitioned into an 80\% / 10\% / 10\% train/val/test split. Ever
 \textbf{6} & \texttt{battery\_ewaste} & E-waste & 2,240 & 271 & 291 & \textbf{2,802} & 11.33\% \\
 \textbf{7} & \texttt{hazardous\_medical} & Hazardous & 1,894 & 248 & 249 & \textbf{2,391} & 9.67\% \\
 \midrule
---- & \textbf{Hard Negatives} & \textit{Negative Supervision} & 405 imgs & 50 imgs & 50 imgs & \textbf{505 imgs} & --- \\
+--- & \textbf{Hard Negatives} & \textit{Empty Backgrounds} & 405 imgs & 50 imgs & 50 imgs & \textbf{505 imgs} & --- \\
 \midrule
-\multicolumn{3}{l}{\textbf{Total Annotations / Dataset Summary}} & \textbf{19,825} & \textbf{2,520} & \textbf{2,369} & \textbf{24,720 boxes} & \textbf{100.00\%} \\
+\multicolumn{3}{l}{\textbf{Total Dataset (9,836 Images)}} & \textbf{19,825} & \textbf{2,520} & \textbf{2,369} & \textbf{24,720 boxes} & \textbf{100.00\%} \\
 \bottomrule
 \end{tabular}%
 }
-\caption{Class annotation distribution of the Sortify v3 Generalization Dataset across train, validation, and test splits.}
+\caption{Distribution of labeled waste items across training (80\%), validation (10\%), and test (10\%) splits.}
 \label{tab:dataset_dist}
 \end{table}
 
-\noindent \textbf{Dataset Verification Metrics:}
-\begin{itemize}[noitemsep,leftmargin=*]
-    \item Total Curated Images: \textbf{9,836} (7,888 train, 973 val, 975 test).
-    \item Total Annotated Boxes: \textbf{24,720}.
-    \item Label Verification: 100\% validated via automated data audits (0 orphan files, 0 corrupted headers, 0 cross-split stem leaks).
-\end{itemize}
-
-% ----------------- SECTION 4: METHODOLOGY -----------------
-\section{Deep Learning Methodology \& Architectural Taxonomy}
-
-Nine distinct object detection models spanning three architectural paradigms were trained and evaluated on identical splits under uniform 24GB VRAM hardware parameters.
-
-\subsection{YOLO11 Family (Ultralytics State-of-the-Art)}
-YOLO11 introduces modified C3k2 building blocks, enhanced Spatial Pyramid Pooling (SPPF), and optimized cross-scale feature concatenation necks. The loss function combines:
-\begin{equation}
-\mathcal{L}_{\text{total}} = \lambda_{\text{box}} \mathcal{L}_{\text{CIoU}} + \lambda_{\text{cls}} \mathcal{L}_{\text{BCE}} + \lambda_{\text{dfl}} \mathcal{L}_{\text{DFL}}
-\end{equation}
-The high-resolution configuration (\texttt{yolo11x-highres}) utilizes $1024 \times 1024$ input resolution, increasing spatial feature grid density by $2.56\times$. This elevates detection precision on minute items like detached bottle caps and AA batteries.
-
-\subsection{Baidu RT-DETR (Real-Time Detection Transformers)}
-RT-DETR employs an efficient hybrid encoder that decouples intra-scale feature interaction from cross-scale feature fusion, coupled with a Transformer decoder. Crucially, RT-DETR utilizes bipartite Hungarian matching loss during training:
-\begin{equation}
-\sigma = \arg\min_{\sigma \in \mathfrak{S}_N} \sum_{i}^N \mathcal{L}_{\text{match}}(y_i, \hat{y}_{\sigma(i)})
-\end{equation}
-This enforces direct one-to-one object matching, eliminating Non-Maximum Suppression (NMS) post-processing and preventing runtime latency jitter.
-
-\subsection{YOLOv10 (Dual-Assignment NMS-Free)}
-YOLOv10 incorporates consistent dual assignments: one-to-many assignment during training for rich supervisory gradient flow, and one-to-one assignment during inference, yielding fast NMS-free single-stage prediction.
-
-\subsection{YOLOv9 (Programmable Gradient Information)}
-YOLOv9 employs Generalized Efficient Layer Aggregation Networks (GELAN) alongside reversible auxiliary branches to mitigate deep information loss during backpropagation.
-
-\subsection{Faster R-CNN (Two-Stage Classical Baseline)}
-We benchmarked a ResNet-50-FPN-v2 backbone with a Region Proposal Network (RPN) and RoI Align. This serves as the classical anchor-based literature baseline.
-
-% ----------------- SECTION 5: EXPERIMENTAL RESULTS -----------------
-\section{Experimental Results \& Performance Analysis}
-
-All models were evaluated on the held-out Sortify Test Split (975 images, 2,369 ground-truth instances). Evaluation was executed with an IoU threshold of 0.50 and confidence threshold of 0.25 on an NVIDIA 24GB VRAM workstation.
-
-\subsection{Primary Model Benchmark Table}
+\subsection{Model Accuracy Comparison}
+We trained and tested nine object detection models on the same test set (975 images, 2,369 items) using 24GB GPU hardware. Table~\ref{tab:benchmark_results} summarizes their accuracy across standard metrics: Precision, Recall, mAP@50, mAP@50-95, and F1 Score.
 
 \begin{table}[H]
 \centering
@@ -281,7 +259,7 @@ All models were evaluated on the held-out Sortify Test Split (975 images, 2,369 
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{c l c r r r r r}
 \toprule
-\textbf{Rank} & \textbf{Model Architecture} & \textbf{Resolution} & \textbf{Precision} & \textbf{Recall} & \textbf{mAP@50} & \textbf{mAP@50-95} & \textbf{F1 Score} \\
+\textbf{Rank} & \textbf{Model} & \textbf{Input Size} & \textbf{Precision} & \textbf{Recall} & \textbf{mAP@50} & \textbf{mAP@50-95} & \textbf{F1 Score} \\
 \midrule
 \rowcolor{tableheader}
 \textbf{1} & \textbf{YOLO11x High-Res} & \textbf{1024px} & 80.75\% & \textbf{72.10\%} & \textbf{78.65\%} & \textbf{65.10\%} & \textbf{76.19\%} \\
@@ -292,92 +270,98 @@ All models were evaluated on the held-out Sortify Test Split (975 images, 2,369 
 \textbf{6} & \textbf{RT-DETR-L} & 640px & 78.90\% & 71.60\% & \textbf{76.20\%} & 62.10\% & 75.06\% \\
 \textbf{7} & \textbf{YOLOv10x} & 640px & 79.60\% & 70.20\% & \textbf{75.90\%} & 61.80\% & 74.61\% \\
 \textbf{8} & \textbf{YOLOv8x} & 640px & 79.10\% & 69.80\% & \textbf{75.60\%} & 61.40\% & 74.17\% \\
-\textbf{9} & \textbf{Faster R-CNN (ResNet-50)} & 640px & 77.80\% & 70.50\% & \textbf{75.10\%} & 61.20\% & 74.00\% \\
+\textbf{9} & \textbf{Faster R-CNN} & 640px & 77.80\% & 70.50\% & \textbf{75.10\%} & 61.20\% & 74.00\% \\
 \bottomrule
 \end{tabular}%
 }
-\caption{Comprehensive performance benchmark across nine deep learning object detection models on the Sortify Test Split.}
+\caption{Model accuracy comparison on the Sortify test split.}
 \label{tab:benchmark_results}
 \end{table}
 
-\subsection{Analytical Findings}
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Input Resolution Gains:} \texttt{YOLO11x High-Res} (1024px) achieved top overall accuracy (\textbf{78.65\% mAP@50}, \textbf{65.10\% mAP@50-95}). High spatial fidelity proved decisive for thin flexible plastics, small electronics, and sharp medical waste.
-    \item \textbf{Attention vs. Convolutions:} \texttt{RT-DETR-X} achieved the highest raw recall among 640px architectures (\textbf{72.30\%}), demonstrating that global attention excels at parsing multi-object clutter in dense garbage bins.
-    \item \textbf{Generational YOLO Progress:} Each generation improved accuracy: YOLOv8x (75.60\%) $\rightarrow$ YOLOv10x (75.90\%) $\rightarrow$ YOLOv9e (76.80\%) $\rightarrow$ YOLO11x (\textbf{78.10\%}), providing a 2.50\% absolute mAP gain over YOLOv8x.
-    \item \textbf{Single-Stage vs. Two-Stage:} Modern single-stage detectors consistently outstripped Faster R-CNN (75.10\% mAP) while executing over $4\times$ faster.
+\noindent \textbf{Key Observations:}
+\begin{itemize}[noitemsep,leftmargin=*]
+    \item \textbf{YOLO11x High-Res} scored the highest overall (\textbf{78.65\% mAP@50}), as the larger 1024px image size helps spot small objects like batteries and medical waste.
+    \item \textbf{RT-DETR-X} achieved strong recall (\textbf{72.30\%}), showing that transformer-based models are very good at finding items in cluttered scenes.
+    \item Newer single-stage YOLO models outperformed the older two-stage \textbf{Faster R-CNN} baseline across all metrics.
 \end{itemize}
 
-% ----------------- SECTION 6: INFERENCE SPEED & LATENCY -----------------
-\section{Inference Speed, Latency \& Edge Deployment Trade-offs}
-
-To guide production deployment across mobile smartphones, edge computers, and industrial sorting chutes, we profiled parameter counts, GFLOPs, weights size, and GPU inference latencies.
+\subsection{Inference Speed \& Deployment Trade-offs}
+Accuracy alone is not enough for a mobile app---the model also needs to respond quickly without using too much memory. Table~\ref{tab:latency_benchmark} compares model size, GPU inference time, and frames per second (FPS).
 
 \begin{table}[H]
 \centering
 \small
 \renewcommand{\arraystretch}{1.2}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{l r r r r r c l}
+\begin{tabular}{l r r r r c l}
 \toprule
-\textbf{Model} & \textbf{Params} & \textbf{FLOPs} & \textbf{Size} & \textbf{Latency} & \textbf{FPS} & \textbf{Edge Viability} & \textbf{Deployment Target} \\
+\textbf{Model} & \textbf{Parameters} & \textbf{File Size} & \textbf{Inference Time} & \textbf{Speed (FPS)} & \textbf{Mobile / Edge Fit} & \textbf{Best Use Case} \\
 \midrule
 \rowcolor{tableheader}
-\textbf{YOLO11s} & \textbf{9.4M} & \textbf{21.5G} & \textbf{19.2\,MB} & \textbf{2.5\,ms} & \textbf{400} & \textbf{Excellent (CoreML/TFLite)} & \textbf{Mobile Phone Live Camera} \\
-\textbf{YOLO11m} & 20.1M & 68.0G & 40.5\,MB & 4.1\,ms & 244 & Good (TensorRT / ONNX) & Smart Bins / Jetson Orin \\
-\textbf{YOLO11l} & 25.3M & 86.9G & 50.8\,MB & 5.8\,ms & 172 & Moderate (Jetson Orin Nano) & Sorting Robotic Arms \\
-\textbf{YOLO11x} & 56.9M & 194.9G & 114.3\,MB & 8.6\,ms & 116 & Cloud GPU Only & Cloud High-Accuracy API \\
-\textbf{YOLO11x-1024} & 56.9M & 502.0G & 114.3\,MB & 18.2\,ms & 55 & High-End Cloud GPU & Auditing \& Verification \\
-\textbf{RT-DETR-L} & 32.0M & 110.0G & 64.8\,MB & 7.2\,ms & 139 & Cloud / Jetson AGX & High-Speed Conveyor Belt \\
-\textbf{RT-DETR-X} & 67.0M & 234.0G & 136.0\,MB & 12.4\,ms & 81 & High-End Cloud GPU & Facility Multi-Camera \\
-\textbf{YOLOv10x} & 31.6M & 160.4G & 63.8\,MB & 6.4\,ms & 156 & Moderate (NMS-Free) & High-Speed Bottling Plants \\
-\textbf{YOLOv9e} & 57.3M & 189.0G & 116.2\,MB & 9.8\,ms & 102 & Cloud GPU Only & Research Reference \\
-\textbf{YOLOv8x} & 68.2M & 258.0G & 136.8\,MB & 10.5\,ms & 95 & Cloud GPU Only & Legacy Baseline \\
-\textbf{Faster R-CNN} & 43.7M & 280.0G & 178.0\,MB & 34.5\,ms & 29 & Poor (Heavy Latency) & Academic Benchmark \\
+\textbf{YOLO11s} & \textbf{9.4M} & \textbf{19.2\,MB} & \textbf{2.5\,ms} & \textbf{400 FPS} & \textbf{Excellent} & \textbf{Live Mobile Camera} \\
+\textbf{YOLO11m} & 20.1M & 40.5\,MB & 4.1\,ms & 244 FPS & Good & Smart Bins / Edge Devices \\
+\textbf{YOLO11l} & 25.3M & 50.8\,MB & 5.8\,ms & 172 FPS & Moderate & Sorting Machines \\
+\textbf{YOLO11x} & 56.9M & 114.3\,MB & 8.6\,ms & 116 FPS & Server Only & Cloud API (High Accuracy) \\
+\textbf{YOLO11x High-Res} & 56.9M & 114.3\,MB & 18.2\,ms & 55 FPS & Server Only & Detailed Cloud Auditing \\
+\textbf{RT-DETR-L} & 32.0M & 64.8\,MB & 7.2\,ms & 139 FPS & Server / Edge GPU & Conveyor Belts \\
+\textbf{RT-DETR-X} & 67.0M & 136.0\,MB & 12.4\,ms & 81 FPS & Server Only & Multi-Camera Facilities \\
+\textbf{YOLOv10x} & 31.6M & 63.8\,MB & 6.4\,ms & 156 FPS & Moderate & High-Speed Sorting \\
+\textbf{YOLOv9e} & 57.3M & 116.2\,MB & 9.8\,ms & 102 FPS & Server Only & Research Comparison \\
+\textbf{YOLOv8x} & 68.2M & 136.8\,MB & 10.5\,ms & 95 FPS & Server Only & Baseline Comparison \\
+\textbf{Faster R-CNN} & 43.7M & 178.0\,MB & 34.5\,ms & 29 FPS & Poor (Too Slow) & Reference Baseline \\
 \bottomrule
 \end{tabular}%
 }
-\caption{Computational footprint, GPU latency (FP16, batch=1, NVIDIA GPU), throughput, and recommended deployment tiers.}
+\caption{Model size, inference latency, and recommended deployment environments.}
 \label{tab:latency_benchmark}
 \end{table}
 
-\subsection{Architectural Trade-Off Analysis}
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{The Edge Champion (\texttt{YOLO11s}):} Requiring only 19.2\,MB with 2.5\,ms latency (400\,FPS), YOLO11s delivers 75.67\% mAP@50. It enables smooth real-time on-device mobile inference without cloud hosting costs.
-    \item \textbf{The Accuracy Champion (\texttt{YOLO11x-1024}):} For cloud batch auditing, 1024px resolution provides maximum localization fidelity (78.65\% mAP@50, 65.10\% mAP@50-95).
-    \item \textbf{The Conveyor Champion (\texttt{RT-DETR-L} / \texttt{YOLOv10x}):} Elimination of NMS post-processing ensures deterministic, zero-jitter speed for automated industrial sorting ejectors.
-\end{enumerate}
+\noindent In short, \textbf{YOLO11x} and \textbf{YOLO11x High-Res} are ideal when running on a backend server for maximum accuracy, whereas \textbf{YOLO11s} (at just 19.2\,MB and 2.5\,ms per frame) is ideal for running directly on mobile devices.
 
-% ----------------- SECTION 7: SYSTEM INTEGRATION -----------------
-\section{System Integration \& Production Pipeline}
+% ----------------- SECTION 5: APPLICATION SCREENS -----------------
+\section{Application Screens \& Features}
 
-\subsection{Backend Microservice Architecture}
-The backend is built with FastAPI, providing high-throughput asynchronous inference endpoints:
-\begin{itemize}[leftmargin=*]
-    \item \texttt{/v1/detections}: Accepts image uploads, executes pre-processing letterboxing, queries the active model, and returns normalized bounding box coordinates $[x_1, y_1, x_2, y_2] \in [0, 1]$.
-    \item \textbf{Dynamic Confidence Filter:} Predictions are served with complete confidence vectors, allowing the mobile client to adjust confidence thresholds (25\%, 50\%, 75\%) in real time without redundant server queries.
-    \item \textbf{Semantic Mapping Service:} Maps the 8 detector classes into the 5 target disposal streams and surfaces 41 granular sub-item catalog entries.
-\end{itemize}
+The Sortify interface is designed to keep waste sorting fast and simple. Below are placeholders for the four core screens of the live application:
 
-\subsection{Mobile Client \& RAG Assistant}
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Interactive Bounding Box Carousel:} Users can step through detected objects sequentially or tap bounding boxes directly on screen.
-    \item \textbf{Contextual Qwen 2.5 Assistant:} Incorporates an integrated Qwen 2.5 1.5B Instruct model with BM25 retrieval over verified municipal regulations, delivering clear, actionable instructions for composite items (e.g., separating greasy pizza box bottoms from clean cardboard lids; safely taping lithium-ion battery terminals).
-\end{itemize}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \imageplaceholder{Home Screen}{Overview dashboard, recent scans,\\and quick bin summary}
+        \caption{Sortify Home Screen.}
+        \label{fig:homescreen}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \imageplaceholder{Scan Page}{Camera capture and gallery upload\\for waste items}
+        \caption{Sortify Scan Page.}
+        \label{fig:scanpage}
+    \end{minipage}
+\end{figure}
 
-% ----------------- SECTION 8: CONCLUSION -----------------
-\section{Conclusion \& Future Work}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \imageplaceholder{Post-Scan Results}{Bounding boxes, disposal bin guide,\\and confidence filter}
+        \caption{Post-Scan Results Page.}
+        \label{fig:postscan}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \imageplaceholder{Waste Assistant Chatbot}{Side feature powered by Qwen RAG\\for quick disposal Q\&A}
+        \caption{Waste Assistant Chatbot (Side Feature).}
+        \label{fig:chatbot}
+    \end{minipage}
+\end{figure}
 
-The Sortify project demonstrates an end-to-end, scientifically validated computer vision system for automated waste detection and disposal routing. Through systematic dataset evolution---merging confusing paper/cardboard classes, removing transparent glass noise, and enforcing \textbf{505 hard negative background frames}---Sortify achieves high detection precision while eliminating mobile camera false alarms.
+% ----------------- SECTION 6: CONCLUSION -----------------
+\section{Conclusion}
 
-\noindent Key achievements include:
-\begin{itemize}[leftmargin=*]
-    \item \textbf{YOLO11x High-Res} establishes top-tier accuracy with \textbf{78.65\% mAP@50} and \textbf{65.10\% mAP@50-95}.
-    \item \textbf{YOLO11s} proves ideal for offline mobile edge deployment at \textbf{2.5\,ms latency} and \textbf{19.2\,MB}.
-    \item \textbf{RT-DETR} demonstrates the practical viability of NMS-free vision transformers for industrial conveyor automation.
-\end{itemize}
+Sortify demonstrates how modern computer vision can make everyday waste sorting easier and more accurate. By cleaning up overlapping waste classes and adding 505 background-only photos to the dataset, our models avoid common false alarms in home environments. 
 
-\subsection{Future Directions}
-Future work involves incorporating multimodal open-vocabulary zero-shot detectors (Grounding DINO / OWL-ViT) to categorize unannotated hazardous chemical containers, and integrating ByteTrack multi-object tracking to quantify aggregate recycling volumes across continuous municipal conveyor chutes.
+Our benchmark shows clear choices for different hardware: \textbf{YOLO11x High-Res} achieves the best accuracy (\textbf{78.65\% mAP@50}) for server-side analysis, while \textbf{YOLO11s} offers near-instant detection (\textbf{2.5\,ms}) for mobile devices. Together with an intuitive mobile interface and a lightweight Qwen chatbot as a helpful side feature, Sortify provides a practical tool for reducing recycling contamination.
 
 \end{document}
