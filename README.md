@@ -168,3 +168,5 @@ Sortify-ML/
 * **Comprehensive Model Benchmark & Comparison:** [`Summaries/Results/MODEL_BENCHMARK_AND_COMPARISON.md`](Summaries/Results/MODEL_BENCHMARK_AND_COMPARISON.md)
 * **Training & Epoch Progress Report:** [`Summaries/Results/YOLOv11_Run_Summary.md`](Summaries/Results/YOLOv11_Run_Summary.md)
 * **Preprocessing & Curation Audit:** [`Summaries/Results/Preprocessing_Report.md`](Summaries/Results/Preprocessing_Report.md)
+
+* **Mobile & Web App Code:** [`https://github.com/Daksh-Aggarwal/ucs503p-202627-sortify/tree/master/code`](https://github.com/Daksh-Aggarwal/ucs503p-202627-sortify/tree/master/code)
