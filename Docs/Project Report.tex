@@ -5,6 +5,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{makecell}
 \usepackage{xcolor}
 \usepackage{colortbl}
 \usepackage{hyperref}
@@ -231,10 +232,72 @@ The diagram below shows how data flows through the Sortify platform---from the u
 \end{figure}
 
 % ----------------- SECTION 4: DATASET & BENCHMARKING -----------------
-\section{Dataset \& Model Benchmarking}
+\section{Dataset Report \& Model Benchmarking}
 
-\subsection{Dataset Overview \& Class Distribution}
-Earlier versions of our dataset suffered from confusion between similar materials (like \texttt{paper} vs. \texttt{cardboard}) and false detections on empty tables. To fix this, we consolidated the labels into \textbf{8 clear classes} and added \textbf{505 empty background photos} (hard negatives) so the model learns when \textit{not} to predict waste.
+\subsection{Source Datasets \& Data Provenance}
+To build a dataset that handles everyday household waste as well as specialized items like batteries and medical waste, we combined \textbf{five public datasets}. Together, the raw collection started with \textbf{13,108 images}, \textbf{56,162 labeled objects}, and \textbf{73 original source categories}.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l r r r r l}
+\toprule
+\textbf{Source Dataset} & \textbf{Setting / Focus} & \textbf{Raw Images} & \textbf{Image Share} & \textbf{Raw Objects} & \textbf{Object Share} & \textbf{Major Original Categories} \\
+\midrule
+\textbf{Mendeley Trash Detection} & Household & 5,049 & 38.52\% & 34,082 & 60.69\% & Paper, Cardboard, Metal, Glass, Biodegradable, Plastic \\
+\textbf{Bangladesh Recyclable} & Outdoor / General & 2,842 & 21.68\% & 6,076 & 10.82\% & Plastic Bottle, Plastic Bag, Paper, Plastic Waste \\
+\textbf{RecyBat24} & Multi-view Batteries & 2,835 & 21.63\% & 2,881 & 5.13\% & Cylindrical, Pouch, and Prismatic Batteries \\
+\textbf{MedBin Dataset 2} & Medical / Clinical & 1,796 & 13.70\% & 6,410 & 11.41\% & Masks, Gloves, Syringes, Needles, Blades, Drug Packs \\
+\textbf{PackWISE Packaging} & Sorting Conveyor & 586 & 4.47\% & 6,713 & 11.95\% & Foil/Bags, Paper Bags, Metal Cans, Bottles, Blisters \\
+\midrule
+\textbf{Total Raw Pool} & \textbf{5 Public Sources} & \textbf{13,108} & \textbf{100.00\%} & \textbf{56,162} & \textbf{100.00\%} & \textbf{73 source classes combined} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Contribution of each public source dataset to the raw Sortify data pool.}
+\label{tab:source_datasets}
+\end{table}
+
+\subsection{Cleaning, Class Consolidation \& Augmentation}
+Combining five datasets required careful cleanup so the AI would not learn contradictory labels:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Standardization \& Filtering (10-Class Base):} All polygon outlines and JSON labels were converted into standard bounding boxes, oversized 4096\,px PackWISE images were resized to 1280\,px, and overly broad labels (such as generic \texttt{PLASTIC} or \texttt{Plastic waste}) were excluded. Duplicate images and split-leaking battery views were removed, leaving \textbf{7,355 unique images} and \textbf{21,886 objects} across 10 initial classes.
+    \item \textbf{Class Consolidation (8 Classes):} To eliminate a high cross-confusion rate between \texttt{paper} and \texttt{cardboard}, both were merged into \texttt{paper\_cardboard}. \texttt{plastic\_bag} was broadened to \texttt{flexible\_plastic} to cover wrappers and films, and inconsistent transparent glass boxes were removed.
+    \item \textbf{Real-World Augmentation (v3 Dataset):} We added natural kitchen scrap photos to strengthen organic detection and injected \textbf{505 background-only photos} (empty tables, floors, countertops, and bare hands) as hard negatives. This brought the final dataset to \textbf{9,836 images} and \textbf{24,720 labeled boxes}.
+\end{enumerate}
+
+Table~\ref{tab:class_mapping} shows how the original categories from the five source datasets map into the final 8 Sortify classes and their share of the final dataset.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l l r r}
+\toprule
+\textbf{Final Sortify Class} & \textbf{Bin Category} & \textbf{Contributing Sources \& Original Labels} & \textbf{Final Boxes} & \textbf{Dataset Share} \\
+\midrule
+\texttt{paper\_cardboard} & Recyclable & \makecell[l]{Mendeley (\texttt{PAPER}, \texttt{CARDBOARD}), PackWISE (\texttt{paper-bag}, \texttt{paper-other},\\ \texttt{paper-cup/pot}), MedBin (\texttt{paperbox}, \texttt{covid\_buffer\_box})} & \textbf{5,359} & 21.68\% \\
+\texttt{organic} & Organic & \makecell[l]{Mendeley (\texttt{BIODEGRADABLE}, collages filtered) + Custom Kitchen Scraps} & \textbf{5,210} & 21.08\% \\
+\texttt{flexible\_plastic} & General waste & \makecell[l]{Bangladesh (\texttt{Plastic bag}), PackWISE (\texttt{plastic-foil/bag}),\\ MedBin (\texttt{plastic\_medical\_bag})} & \textbf{2,972} & 12.02\% \\
+\texttt{battery\_ewaste} & E-waste & \makecell[l]{RecyBat24 (\texttt{cylindric}, \texttt{pouch}, \texttt{prismatic}), MedBin (\texttt{Electronic\_thermometer})} & \textbf{2,802} & 11.33\% \\
+\texttt{metal} & Recyclable & \makecell[l]{Mendeley (\texttt{METAL}), PackWISE (\texttt{metal-can}, \texttt{metal-foil}),\\ MedBin (\texttt{Oxygen\_cylinder})} & \textbf{2,475} & 10.01\% \\
+\texttt{hazardous\_medical} & Hazardous & \makecell[l]{MedBin (\texttt{drug\_packaging}, \texttt{syringe}, \texttt{blade}, \texttt{scalpel}, \texttt{needle}, \texttt{unguent},\\ \texttt{Bloody\_objects}, \texttt{mercury\_thermometer}), PackWISE (\texttt{blister})} & \textbf{2,391} & 9.67\% \\
+\texttt{sanitary\_ppe\_waste} & General waste & \makecell[l]{MedBin (\texttt{Mask}, \texttt{N95}, \texttt{medical\_gloves}, \texttt{cotton\_swab}, \texttt{gauze},\\ \texttt{iodine\_swab}, \texttt{bandage}), PackWISE (\texttt{tissue})} & \textbf{1,788} & 7.23\% \\
+\texttt{plastic\_bottle} & Recyclable & \makecell[l]{Bangladesh (\texttt{Plastic Bottle}), PackWISE (\texttt{plastic-bottle}),\\ MedBin (\texttt{plastic\_medical\_bottle})} & \textbf{1,717} & 6.95\% \\
+\midrule
+\multicolumn{3}{l}{\textbf{Total Labeled Annotations (Plus 505 Hard-Negative Background Photos)}} & \textbf{24,720} & \textbf{100.00\%} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Source-to-target category mapping and final class proportions across all 8 Sortify classes.}
+\label{tab:class_mapping}
+\end{table}
+
+\subsection{Final Dataset Splits (80\% / 10\% / 10\%)}
+The curated dataset is split into \textbf{80\% training} (7,888 images), \textbf{10\% validation} (973 images), and \textbf{10\% testing} (975 images), with zero overlap of physical battery IDs or duplicate stems across splits.
 
 \begin{table}[H]
 \centering
@@ -260,7 +323,7 @@ Earlier versions of our dataset suffered from confusion between similar material
 \bottomrule
 \end{tabular}%
 }
-\caption{Distribution of labeled waste items across training (80\%), validation (10\%), and test (10\%) splits.}
+\caption{Final distribution of labeled waste items across training (80\%), validation (10\%), and test (10\%) splits.}
 \label{tab:dataset_dist}
 \end{table}
 
