@@ -1,0 +1,42 @@
+{
+  "0": {
+    "name": "paper_cardboard",
+    "category": "Recyclable",
+    "guidance": "Clean dry paper, box, or cardboard recycling bin"
+  },
+  "1": {
+    "name": "plastic_bottle",
+    "category": "Recyclable",
+    "guidance": "Empty/crush rigid plastic bottle and cap for recycling"
+  },
+  "2": {
+    "name": "metal",
+    "category": "Recyclable",
+    "guidance": "Empty metal can, foil, or lid and place in metal recycling"
+  },
+  "3": {
+    "name": "flexible_plastic",
+    "category": "General waste",
+    "guidance": "General waste bin (or dedicated soft-plastic film drop-off)"
+  },
+  "4": {
+    "name": "sanitary_ppe_waste",
+    "category": "General waste",
+    "guidance": "Seal masks, gloves, tissues, and dressings in general waste"
+  },
+  "5": {
+    "name": "organic",
+    "category": "Organic",
+    "guidance": "Compost or biodegradable organic waste bin"
+  },
+  "6": {
+    "name": "battery_ewaste",
+    "category": "E-waste",
+    "guidance": "Never bin; take to battery / e-waste collection point"
+  },
+  "7": {
+    "name": "hazardous_medical",
+    "category": "Hazardous",
+    "guidance": "Sharps / hazardous clinical or pharmaceutical disposal container"
+  }
+}

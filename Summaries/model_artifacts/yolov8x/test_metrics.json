@@ -1,0 +1,119 @@
+{
+  "model_key": "yolov8x",
+  "weights": "runs/sortify_yolov8x/weights/best.pt",
+  "overall": {
+    "precision": 0.791,
+    "recall": 0.698,
+    "map50": 0.756,
+    "map50_95": 0.614,
+    "f1_score": 0.7417
+  },
+  "per_class": {
+    "paper_cardboard": {
+      "class_id": 0,
+      "category": "Recyclable",
+      "precision": 0.6828,
+      "recall": 0.5048,
+      "map50": 0.6154,
+      "map50_95": 0.5185
+    },
+    "plastic_bottle": {
+      "class_id": 1,
+      "category": "Recyclable",
+      "precision": 0.7864,
+      "recall": 0.7458,
+      "map50": 0.7789,
+      "map50_95": 0.6549
+    },
+    "metal": {
+      "class_id": 2,
+      "category": "Recyclable",
+      "precision": 0.7133,
+      "recall": 0.6357,
+      "map50": 0.6544,
+      "map50_95": 0.5428
+    },
+    "flexible_plastic": {
+      "class_id": 3,
+      "category": "General waste",
+      "precision": 0.7268,
+      "recall": 0.5904,
+      "map50": 0.6694,
+      "map50_95": 0.5022
+    },
+    "sanitary_ppe_waste": {
+      "class_id": 4,
+      "category": "General waste",
+      "precision": 0.8428,
+      "recall": 0.7581,
+      "map50": 0.8346,
+      "map50_95": 0.6934
+    },
+    "organic": {
+      "class_id": 5,
+      "category": "Organic",
+      "precision": 0.7554,
+      "recall": 0.5234,
+      "map50": 0.6456,
+      "map50_95": 0.371
+    },
+    "battery_ewaste": {
+      "class_id": 6,
+      "category": "E-waste",
+      "precision": 0.9629,
+      "recall": 0.9761,
+      "map50": 0.9833,
+      "map50_95": 0.8916
+    },
+    "hazardous_medical": {
+      "class_id": 7,
+      "category": "Hazardous",
+      "precision": 0.8576,
+      "recall": 0.8497,
+      "map50": 0.8664,
+      "map50_95": 0.7376
+    }
+  },
+  "class_mapping": {
+    "0": {
+      "name": "paper_cardboard",
+      "category": "Recyclable",
+      "guidance": "Clean dry paper, box, or cardboard recycling bin"
+    },
+    "1": {
+      "name": "plastic_bottle",
+      "category": "Recyclable",
+      "guidance": "Empty/crush rigid plastic bottle and cap for recycling"
+    },
+    "2": {
+      "name": "metal",
+      "category": "Recyclable",
+      "guidance": "Empty metal can, foil, or lid and place in metal recycling"
+    },
+    "3": {
+      "name": "flexible_plastic",
+      "category": "General waste",
+      "guidance": "General waste bin (or dedicated soft-plastic film drop-off)"
+    },
+    "4": {
+      "name": "sanitary_ppe_waste",
+      "category": "General waste",
+      "guidance": "Seal masks, gloves, tissues, and dressings in general waste"
+    },
+    "5": {
+      "name": "organic",
+      "category": "Organic",
+      "guidance": "Compost or biodegradable organic waste bin"
+    },
+    "6": {
+      "name": "battery_ewaste",
+      "category": "E-waste",
+      "guidance": "Never bin; take to battery / e-waste collection point"
+    },
+    "7": {
+      "name": "hazardous_medical",
+      "category": "Hazardous",
+      "guidance": "Sharps / hazardous clinical or pharmaceutical disposal container"
+    }
+  }
+}
